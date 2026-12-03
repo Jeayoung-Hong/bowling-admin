@@ -6,10 +6,14 @@ export interface Member {
   member_id: number;
   name: string;
   phone: string;
+<<<<<<< HEAD
   gender: "M" | "F" | null; // 예약 앱에서 신규 등록된 회원은 미입력(null)
   login_id?: string | null; // 회원가입 계정 아이디 (탈퇴 시 null)
   member_status?: "ACTIVE" | "WITHDRAWN";
   withdrawn_at?: string | null;
+=======
+  gender: "M" | "F";
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
   join_date: string; // YYYY-MM-DD
   member_grade: MemberGrade;
 }
@@ -24,8 +28,11 @@ export interface Reservation {
   end_time: string; // HH:MM
   person_count: number;
   reservation_status: ReservationStatus;
+<<<<<<< HEAD
   status_note?: string | null; // 자동 노쇼·레인 이동/취소 등 상태 변경 사유
   no_show_exempt?: boolean;
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 }
 
 // RESERVATION_LANE (예약 1건 ↔ 복수 레인)
@@ -62,6 +69,7 @@ export interface Snapshot {
   usages: Usage[];
   fetchedAt: string; // ISO
 }
+<<<<<<< HEAD
 
 // ───────── 회원정보 조회 ─────────
 export interface MemberHistoryItem {
@@ -103,3 +111,5 @@ export interface LaneChangeResult {
   cancelled: (AffectedBrief & { sms: "SENT" | "LOGGED" | "FAILED" | "NONE" })[];
   needsStaff: AffectedBrief[];
 }
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+<<<<<<< HEAD
 import { BarChart3, CircleCheck, ClipboardList, LayoutDashboard, LayoutGrid, TriangleAlert, Users, X } from "lucide-react";
 import * as api from "./services/api";
 import type { Lane, LaneChangeResult, LaneStatus } from "./types";
@@ -6,6 +7,14 @@ import { useMonitor, useNow } from "./hooks/useMonitor";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { buildViews, computeSummary, laneConflicts, type ReservationView } from "./lib/derive";
 import { toMin } from "./lib/time";
+=======
+import { BarChart3, CircleCheck, ClipboardList, LayoutDashboard, LayoutGrid, TriangleAlert, X } from "lucide-react";
+import * as api from "./services/api";
+import type { Lane, LaneStatus } from "./types";
+import { useMonitor, useNow } from "./hooks/useMonitor";
+import { useMediaQuery } from "./hooks/useMediaQuery";
+import { buildViews, computeSummary, laneConflicts, type ReservationView } from "./lib/derive";
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 import { LANE_STATUS } from "./lib/labels";
 import Header, { type PollSec } from "./components/Header";
 import SummaryCards from "./components/SummaryCards";
@@ -14,18 +23,27 @@ import ReservationList from "./components/ReservationList";
 import ReservationDetail, { type DetailAction } from "./components/ReservationDetail";
 import LaneManager from "./components/LaneManager";
 import StatsPanel from "./components/StatsPanel";
+<<<<<<< HEAD
 import MembersPanel from "./components/MembersPanel";
 import LaneResultModal from "./components/LaneResultModal";
 import ConfirmModal, { type ConfirmState } from "./components/ConfirmModal";
 
 type TabId = "overview" | "list" | "lanes" | "stats" | "members";
+=======
+import ConfirmModal, { type ConfirmState } from "./components/ConfirmModal";
+
+type TabId = "overview" | "list" | "lanes" | "stats";
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 
 const TABS: { id: TabId; label: string; icon: ReactNode }[] = [
   { id: "overview", label: "현황", icon: <LayoutDashboard className="h-4 w-4" /> },
   { id: "list", label: "예약 목록", icon: <ClipboardList className="h-4 w-4" /> },
   { id: "lanes", label: "레인 관리", icon: <LayoutGrid className="h-4 w-4" /> },
   { id: "stats", label: "통계", icon: <BarChart3 className="h-4 w-4" /> },
+<<<<<<< HEAD
   { id: "members", label: "회원정보조회", icon: <Users className="h-4 w-4" /> },
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 ];
 
 interface ToastState {
@@ -44,7 +62,10 @@ export default function App() {
   const [confirm, setConfirm] = useState<ConfirmState | null>(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
+<<<<<<< HEAD
   const [laneResult, setLaneResult] = useState<{ laneNumber: number; result: LaneChangeResult } | null>(null);
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 
   const wide = useMediaQuery("(min-width: 1280px)");
 
@@ -102,6 +123,7 @@ export default function App() {
           onConfirm: () => void run(() => api.markNoShow(v.reservation_id), `${who} 노쇼 처리 완료`),
         });
         break;
+<<<<<<< HEAD
       case "revert":
         setConfirm({
           title: "노쇼를 취소할까요?",
@@ -110,6 +132,8 @@ export default function App() {
           onConfirm: () => void run(() => api.revertNoShow(v.reservation_id), `${who} 노쇼 취소 완료`),
         });
         break;
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
       case "cancel":
         setConfirm({
           title: "예약을 취소할까요?",
@@ -124,6 +148,7 @@ export default function App() {
 
   const handleLaneChange = (lane: Lane, next: LaneStatus) => {
     const apply = () =>
+<<<<<<< HEAD
       void run(async () => {
         const result = await api.updateLaneStatus(lane.lane_id, next);
         if (result.moved.length + result.cancelled.length + result.needsStaff.length > 0) {
@@ -135,11 +160,21 @@ export default function App() {
     const conflicts = laneConflicts(views, lane.lane_id, now);
     const started = conflicts.filter((v) => v.reservation_date === now.dateKey && toMin(v.start_time) <= now.minutes);
     const later = conflicts.length - started.length;
+=======
+      void run(
+        () => api.updateLaneStatus(lane.lane_id, next),
+        `${lane.lane_number}번 레인을 '${LANE_STATUS[next].label}' 상태로 변경했어요`,
+      );
+    if (next === "ACTIVE") return apply();
+
+    const conflicts = laneConflicts(views, lane.lane_id, now);
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
     setConfirm({
       title: `${lane.lane_number}번 레인을 '${LANE_STATUS[next].label}'(으)로 변경할까요?`,
       message:
         conflicts.length > 0 ? (
           <>
+<<<<<<< HEAD
             {later > 0 && (
               <>
                 이후 시간 예약 <b className="text-rose-600">{later}건</b>은 같은 시간대에 비어 있는 정상 레인으로 자동
@@ -153,6 +188,10 @@ export default function App() {
                 현장에서 직접 안내해 주세요.
               </>
             )}
+=======
+            이 레인에 아직 끝나지 않은 확정 예약이 <b className="text-rose-600">{conflicts.length}건</b> 있어요. 변경하면 해당
+            예약은 타임테이블에 경고로 표시되며, 레인 변경 또는 고객 안내가 필요합니다.
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
           </>
         ) : (
           "변경하면 이 레인은 예약 불가 상태가 되고 타임테이블에 차단으로 표시돼요."
@@ -285,15 +324,21 @@ export default function App() {
             {tab === "lanes" && <LaneManager lanes={lanes} views={views} date={date} busy={busy} onChange={handleLaneChange} />}
 
             {tab === "stats" && <StatsPanel views={views} date={date} laneTotal={lanes.length} />}
+<<<<<<< HEAD
 
             {tab === "members" && <MembersPanel />}
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
           </>
         )}
       </main>
 
+<<<<<<< HEAD
       {laneResult && (
         <LaneResultModal laneNumber={laneResult.laneNumber} result={laneResult.result} onClose={() => setLaneResult(null)} />
       )}
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
       {confirm && <ConfirmModal state={confirm} onClose={() => setConfirm(null)} />}
 
       {toast && (

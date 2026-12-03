@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { CalendarDays, LogIn, LogOut, TriangleAlert, Undo2, UserX, XCircle } from "lucide-react";
+=======
+import { CalendarDays, LogIn, LogOut, TriangleAlert, UserX, XCircle } from "lucide-react";
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 import type { ReactNode } from "react";
 import type { ReservationView } from "../lib/derive";
 import { usageSummary } from "../lib/derive";
@@ -6,7 +10,11 @@ import { GRADE, LANE_STATUS, RESERVATION_STATUS, USAGE_STATUS } from "../lib/lab
 import { formatDateKo } from "../lib/time";
 import Badge from "./Badge";
 
+<<<<<<< HEAD
 export type DetailAction = "checkin" | "finish" | "noshow" | "cancel" | "revert";
+=======
+export type DetailAction = "checkin" | "finish" | "noshow" | "cancel";
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 
 interface Props {
   view: ReservationView;
@@ -45,7 +53,10 @@ export default function ReservationDetail({ view: v, busy, onAction }: Props) {
   const canCheckIn = confirmed && hasWaiting && blockedLanes.length === 0;
   const canFinish = hasInUse;
   const canVoid = confirmed && !hasStarted;
+<<<<<<< HEAD
   const canRevert = v.reservation_status === "NO_SHOW";
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
 
   const btn =
     "flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40";
@@ -70,10 +81,13 @@ export default function ReservationDetail({ view: v, busy, onAction }: Props) {
           </div>
         </div>
 
+<<<<<<< HEAD
         {v.status_note && (
           <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-600">ℹ {v.status_note}</p>
         )}
 
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
         {blockedLanes.length > 0 && confirmed && (
           <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
@@ -174,6 +188,7 @@ export default function ReservationDetail({ view: v, busy, onAction }: Props) {
             예약 취소
           </button>
         </div>
+<<<<<<< HEAD
         {canRevert && (
           <button
             type="button"
@@ -185,6 +200,8 @@ export default function ReservationDetail({ view: v, busy, onAction }: Props) {
             노쇼 취소 (예약 확정으로 되돌리기)
           </button>
         )}
+=======
+>>>>>>> c6eadcab9c0dbaabfcc7047dbb02c9d76d3f2d07
         {!canCheckIn && confirmed && blockedLanes.length > 0 && (
           <p className="mt-2 text-xs text-rose-600">점검/고장 레인이 배정되어 체크인할 수 없습니다.</p>
         )}
